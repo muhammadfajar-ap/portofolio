@@ -70,7 +70,7 @@ h1,h2,h3,h4,.balance{text-wrap:balance}
 <main id="top">
   <section class="max-w-6xl mx-auto px-5 pt-12 pb-12 md:pt-20 md:pb-16">
     <!-- #1 Badge netral -->
-    <p class="inline-flex items-center gap-2 text-xs font-semibold bg-white border border-sand rounded-full px-3 py-1.5"><span class="h-2 w-2 rounded-full bg-green-600"></span><span data-i18n="status">Available for logistics operations roles · Bandar Lampung, Indonesia</span></p>
+    <p class="inline-flex items-center gap-2 text-xs font-semibold bg-white border border-sand rounded-full px-3 py-1.5"><span class="h-2 w-2 rounded-full bg-green-600"></span><span data-i18n="status">Available for supply chain, logistics &amp; operations roles · Open to relocation</span></p>
     <h1 class="mt-5 font-head font-bold text-3xl md:text-5xl break-words">Muhammad Fajar Ananda Putra</h1>
     <p class="mt-2 font-head font-semibold text-forest" data-i18n="role">Supply Chain &amp; Logistics Operations Specialist | Port &amp; Cargo Control</p>
     <!-- #7 Atribusi tim tally vs kontribusi pribadi -->
@@ -114,7 +114,10 @@ h1,h2,h3,h4,.balance{text-wrap:balance}
 
 <footer id="contact" class="bg-forest text-white">
   <div class="max-w-6xl mx-auto px-5 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-    <div><h2 class="font-head font-bold text-2xl" data-i18n="contact_h">Let's talk about operations and supply chain.</h2><p class="mt-2 text-white/80 text-sm" data-i18n="contact_p">Open to roles in port cargo control, logistics, and warehouse management.</p></div>
+    <div>
+  <h2 class="font-head font-bold text-2xl" data-i18n="contact_h">Let's talk about operations and supply chain.</h2>
+  <p class="mt-2 text-white/80 text-sm" data-i18n="contact_p">Based in Bandar Lampung, Indonesia · Open to relocation across Indonesia.</p>
+</div>
     <div class="flex flex-wrap gap-3 self-start" id="links"></div>
   </div>
   <div class="border-t border-white/15 text-xs text-white/75 text-center py-4">© 2026 Muhammad Fajar Ananda Putra</div>
@@ -147,7 +150,7 @@ function hydrate(root=document){root.querySelectorAll("i[data-i]").forEach(e=>{e
 
 /* Indonesian strings for elements marked data-i18n (English text lives in the HTML) */
 const ID={nav_impact:"Dampak",nav_cases:"Studi kasus",nav_exp:"Pengalaman",nav_skills:"Keahlian",nav_contact:"Kontak",
-status:"Tersedia untuk posisi operasional logistik · Bandar Lampung, Indonesia",role:"Spesialis Operasional Supply Chain & Logistik | Pengendalian Kargo Pelabuhan",
+status:"Tersedia untuk posisi supply chain, logistik & operasional · Bersedia relokasi",role:"Spesialis Operasional Supply Chain & Logistik | Pengendalian Kargo Pelabuhan",
 headline:"Selisih kargo turun dari ~0,28% menjadi ~0,02% dari volume DO, dengan pelaporan yang bisa diaudit.",
 summary:"Profesional operasional logistik dengan pengalaman 3+ tahun mengawasi bongkar muat kapal di pelabuhan (1.000–6.500 ton per pengiriman; 60+ kapal) serta merekonsiliasi kargo terhadap Delivery Order (DO). Mengusulkan dan ikut merancang SOP, peran, dan pelaporan Excel tim tally; selisih tim tally turun ~93% pada sampel 10 kapal. Lingkup kerja saya sendiri: SOP, pelaporan Excel dan dashboard, rekonsiliasi per shift.",
 cta_cv:"Unduh CV",cta_cases:"Lihat studi kasus",cta_contact:"Hubungi saya",
@@ -156,7 +159,7 @@ m2t:"Selisih kargo (tim tally)",m2d:"~0,28% → ~0,02% dari DO (sampel 10 kapal)
 m3t:"Pesanan Shopee selesai",m3d:"20 provinsi, omzet Rp88 jt",
 m4t:"Tahun di operasional pelabuhan",m4d:"Plus gudang dan e-commerce",
 cases_h:"Studi kasus",cases_p:"Dua proyek dari data nyata yang dianonimkan, masing-masing disusun sebagai Masalah, Tindakan, Hasil.",
-exp_h:"Pengalaman & pendidikan",skills_h:"Kompetensi inti & alat",contact_h:"Mari berdiskusi tentang operasional logistik.",contact_p:"Terbuka untuk posisi supply chain, logistik, dan operasional."};
+exp_h:"Pengalaman & pendidikan",skills_h:"Kompetensi inti & alat",contact_h:"Mari berdiskusi tentang operasional logistik.",contact_p:"Berbasis di Bandar Lampung, Indonesia · Bersedia relokasi ke seluruh Indonesia."};
 document.querySelectorAll("[data-i18n]").forEach(e=>{e.dataset.en=e.textContent});
 
 let lang="en";const t=(en,id)=>lang==="id"?id:en;const $=s=>document.querySelector(s);
