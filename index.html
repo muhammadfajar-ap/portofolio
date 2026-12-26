@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Cargo discrepancy down from ~0.28% to ~0.02% per DO, with reporting you can audit.">
 <meta name="twitter:image" content="https://muhammadfajar-ap.github.io/portofolio/assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C4A3E'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Fajar Ananda Putra","jobTitle":"Supply Chain & Logistics Operations","url":"https://muhammadfajar-ap.github.io/portofolio/","sameAs":["https://www.linkedin.com/in/muhammadfajar-ap/","https://github.com/muhammadfajar-ap"],"address":{"@type":"PostalAddress","addressLocality":"Bandar Lampung","addressCountry":"ID"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Fajar Ananda Putra","jobTitle":"Supply Chain & Logistics Operations","url":"https://muhammadfajar-ap.github.io/portofolio/","sameAs":["https://www.linkedin.com/in/muhammadfajar-ap/"],"address":{"@type":"PostalAddress","addressLocality":"Bandar Lampung","addressCountry":"ID"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
@@ -139,12 +139,10 @@ const CONFIG={
   email:"muhammadfajar.ap@gmail.com",
   // #2 WhatsApp tidak ditampilkan di publik untuk hindari spam/scraping
   linkedin:"https://www.linkedin.com/in/muhammadfajar-ap/",
-  github:"https://github.com/muhammadfajar-ap",
-  repos:{c1:"",c2:""},
   // #4 Nama file CV disamakan persis dengan folder assets di GitHub
   cv:{en:"assets/CV-FAJAR-EN.pdf",id:"assets/CV_Fajar_ID.pdf"}
 };
-const ICONS={download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',"arrow":'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',github:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'};
+const ICONS={download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',"arrow":'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'};
 const ic=(n,c="w-4 h-4")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="${c}">${ICONS[n]||""}</svg>`;
 function hydrate(root=document){root.querySelectorAll("i[data-i]").forEach(e=>{e.outerHTML=ic(e.dataset.i,e.className)})}
 
@@ -224,7 +222,6 @@ function render(){
   const L=[
     ["mailto:"+CONFIG.email,"mail",t("Email","Email")],
     [CONFIG.linkedin,"linkedin","LinkedIn"],
-    [CONFIG.github,"github","GitHub"]
   ];
   $("#links").innerHTML=L.map(l=>`<a href="${l[0]}" ${l[0].startsWith("mailto:")?"":'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-2 bg-white text-forest font-semibold text-sm rounded-lg px-4 py-2.5">${ic(l[1])}${l[2]}</a>`).join("");
 }
@@ -237,7 +234,6 @@ function renderModal(){
   $("#mTitle").textContent=c.title;
   $("#mBody").innerHTML=`<a href="assets/${c.img}-${lang}.${c.ext}" target="_blank" rel="noopener noreferrer" class="block"><img src="assets/${c.img}-${lang}.${c.ext}" alt="${c.alt}" class="w-full rounded-lg border border-sand bg-white" decoding="async"></a><p class="text-xs text-slate2">${t("Tap the image to open it full size.","Ketuk gambar untuk membukanya dalam ukuran penuh.")}</p>`+
    b(t("Problem","Masalah"),c.p)+b(t("Action","Tindakan"),c.a)+b(t("Result","Hasil"),c.r)+b(t("Operational lesson","Pelajaran operasional"),c.l)+b(t("Tools used","Alat yang digunakan"),c.tl)+
-   (CONFIG.repos[c.k]?`<a href="${CONFIG.repos[c.k]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-forest text-white font-semibold rounded-lg px-4 py-2.5">${ic("github")}${t("View on GitHub","Lihat di GitHub")}</a>`:"");
 }
 function openCase(id){lastFocus=document.activeElement;openId=id;rest().forEach(e=>e.inert=true);$("#modal").hidden=false;document.body.style.overflow="hidden";renderModal();$("#mClose").focus()}
 function closeCase(){openId=null;$("#modal").hidden=true;document.body.style.overflow="";rest().forEach(e=>e.inert=false);lastFocus&&lastFocus.focus()}
