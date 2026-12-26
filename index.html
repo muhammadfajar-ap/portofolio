@@ -169,7 +169,7 @@ const cases=()=>[
   p:t("Cargo was reconciled against the Delivery Order (DO) without a consistent tally process. In earlier records, discrepancy reached ~0.8% of DO on a single vessel.","Kargo direkonsiliasi terhadap Delivery Order (DO) tanpa proses tally yang konsisten. Pada catatan awal, selisih mencapai ~0,8% dari DO pada satu kapal."),
   a:t("Proposed and helped design the tally team's SOP, roles and workflow. My own hands-on scope: counted per hatch and per truck, reconciled with the PBM checker each shift, helped move reporting from paper to structured Excel, and built the dataset and dashboard used to analyze discrepancies.","Mengusulkan dan ikut merancang SOP, peran, dan alur kerja tim tally. Lingkup kerja langsung saya: menghitung per palka dan per truk, merekonsiliasi dengan checker PBM di akhir shift, ikut memindahkan pelaporan dari kertas ke Excel terstruktur, serta membangun dataset dan dashboard untuk menganalisis selisih."),
   r:t("Tally team result (10-vessel sample: 5 before, 5 after the team was formed): weighted discrepancy fell from ~0.28% to ~0.02% of DO volume (averaging under 50 sacks per DO), and all 5 after-team vessels were within a 0.10% reference benchmark. Average unloading time also rose from ~7.4 to ~10.8 days, a trade-off to weigh against tighter tally control. This is an association, not proof of causation. My own scope: SOP proposal, Excel reporting structure and dashboard, per-shift reconciliation; the discrepancy reduction belongs to the tally team's outcome.","Hasil tim tally (sampel 10 kapal: 5 sebelum, 5 sesudah tim dibentuk): selisih tertimbang turun dari ~0,28% menjadi ~0,02% dari volume DO (rata-rata di bawah 50 karung per DO), dan seluruh 5 kapal sesudah tim berada dalam acuan 0,10%. Durasi bongkar rata-rata juga naik (~7,4 → ~10,8 hari), trade-off yang perlu ditimbang terhadap kontrol tally yang lebih ketat. Ini asosiasi, bukan bukti sebab-akibat. Lingkup kerja saya sendiri: usulan SOP, struktur pelaporan Excel dan dashboard, rekonsiliasi per shift; penurunan selisih adalah hasil tim tally."),
-  l:"",tl:t("Microsoft Excel (SUMIF/SUMIFS summaries, charts), SOP design, GitHub","Microsoft Excel (ringkasan SUMIF/SUMIFS, grafik), perancangan SOP, GitHub")},
+  l:"",tl:t("Microsoft Excel (SUMIF/SUMIFS summaries, charts), SOP design","Microsoft Excel (ringkasan SUMIF/SUMIFS, grafik), perancangan SOP")},
  {k:"c2",img:"benih-tani-dashboard",ext:"webp",alt:t("Benih Tani sales dashboard preview","Pratinjau dashboard penjualan Benih Tani"),
   title:t("Benih Tani: E-commerce Operations Dashboard","Dashboard Operasional E-commerce Benih Tani"),
   sum:t("363 completed Shopee orders across 20 provinces; rainy-season orders +143% and revenue +205% (Oct–Mar 2022/23 vs 2021/22).","363 pesanan Shopee selesai ke 20 provinsi; pesanan musim hujan naik 143% dan omzet 205% (Okt–Mar 2022/23 vs 2021/22)."),
@@ -221,7 +221,7 @@ function render(){
   $("#skillGrid").innerHTML=skills().map(s=>`<div class="card p-6"><h3 class="font-head font-bold text-lg">${s[0]}</h3>${s[1]==="list"?`<ul class="mt-4 space-y-3 text-sm">${s[2].map(d=>`<li class="flex gap-3"><span class="text-forest mt-0.5 shrink-0">${ic("check")}</span><span><b class="font-semibold">${d[0]}</b><br><span class="text-slate2">${d[1]}</span></span></li>`).join("")}</ul>`:`<dl class="mt-4 space-y-4 text-sm">${s[2].map(d=>`<div><dt class="font-semibold">${d[0]}</dt><dd class="text-slate2 mt-0.5">${d[1]}</dd></div>`).join("")}</dl>`}</div>`).join("");
   const L=[
     ["mailto:"+CONFIG.email,"mail",t("Email","Email")],
-    [CONFIG.linkedin,"linkedin","LinkedIn"],
+    [CONFIG.linkedin,"linkedin","LinkedIn"]
   ];
   $("#links").innerHTML=L.map(l=>`<a href="${l[0]}" ${l[0].startsWith("mailto:")?"":'target="_blank" rel="noopener noreferrer"'} class="inline-flex items-center gap-2 bg-white text-forest font-semibold text-sm rounded-lg px-4 py-2.5">${ic(l[1])}${l[2]}</a>`).join("");
 }
@@ -233,7 +233,7 @@ function renderModal(){
   const b=(h,x)=>x?`<div><h4 class="font-head font-semibold text-forest mb-1">${h}</h4><p class="text-slate2">${x}</p></div>`:"";
   $("#mTitle").textContent=c.title;
   $("#mBody").innerHTML=`<a href="assets/${c.img}-${lang}.${c.ext}" target="_blank" rel="noopener noreferrer" class="block"><img src="assets/${c.img}-${lang}.${c.ext}" alt="${c.alt}" class="w-full rounded-lg border border-sand bg-white" decoding="async"></a><p class="text-xs text-slate2">${t("Tap the image to open it full size.","Ketuk gambar untuk membukanya dalam ukuran penuh.")}</p>`+
-   b(t("Problem","Masalah"),c.p)+b(t("Action","Tindakan"),c.a)+b(t("Result","Hasil"),c.r)+b(t("Operational lesson","Pelajaran operasional"),c.l)+b(t("Tools used","Alat yang digunakan"),c.tl)+
+   b(t("Problem","Masalah"),c.p)+b(t("Action","Tindakan"),c.a)+b(t("Result","Hasil"),c.r)+b(t("Operational lesson","Pelajaran operasional"),c.l)+b(t("Tools used","Alat yang digunakan"),c.tl);
 }
 function openCase(id){lastFocus=document.activeElement;openId=id;rest().forEach(e=>e.inert=true);$("#modal").hidden=false;document.body.style.overflow="hidden";renderModal();$("#mClose").focus()}
 function closeCase(){openId=null;$("#modal").hidden=true;document.body.style.overflow="";rest().forEach(e=>e.inert=false);lastFocus&&lastFocus.focus()}
